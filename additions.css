@@ -1,0 +1,181 @@
+/* ════════════════════════════════════════════════════════
+   additions.css  —  New feature styles
+   Place AFTER style.css in your <head>
+   ════════════════════════════════════════════════════════ */
+
+
+/* ══ 1. WRONG PASSWORD MESSAGE ══════════════════════════ */
+
+.msg-wrong-pass {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  background: rgba(248, 113, 113, .1);
+  border: 1.5px solid rgba(248, 113, 113, .38);
+  color: var(--exp);
+  padding: 12px 14px;
+  border-radius: 11px;
+  font-size: .87rem;
+  font-weight: 600;
+  margin-bottom: 14px;
+  animation: shakePop .45s ease, slideDown .3s ease;
+}
+.msg-wrong-pass svg {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+}
+
+/* Shake + red glow on password field when wrong */
+.input-wrap.shake-field input {
+  border-color: rgba(248, 113, 113, .6) !important;
+  box-shadow: 0 0 0 3px rgba(248, 113, 113, .18) !important;
+  animation: shakePop .45s ease;
+}
+
+
+/* ══ 2. INCOME INFO BANNER ══════════════════════════════ */
+
+.income-info-banner {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  background: rgba(74, 222, 128, .08);
+  border: 1px solid rgba(74, 222, 128, .25);
+  border-radius: 13px;
+  padding: 13px 16px;
+  margin-bottom: 18px;
+  animation: slideDown .3s ease;
+}
+.iib-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: rgba(74, 222, 128, .14);
+  border: 1px solid rgba(74, 222, 128, .22);
+  color: var(--inc);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.iib-icon svg { width: 17px; height: 17px; }
+.iib-text { display: flex; flex-direction: column; gap: 3px; }
+.iib-text strong { font-size: .86rem; font-weight: 700; color: var(--inc); }
+.iib-text span   { font-size: .77rem; color: var(--text-m); }
+
+/* Smooth field toggle */
+#fieldCategory,
+#fieldSource {
+  transition: opacity .2s ease;
+}
+#fieldCategory.hidden,
+#fieldSource.hidden {
+  display: none !important;
+}
+
+
+/* ══ 3. SUMMARY STRIP (Home section top) ═══════════════ */
+
+.summary-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.strip-card {
+  background: var(--glass);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-b);
+  border-radius: 18px;
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  position: relative;
+  overflow: hidden;
+  transition: transform .22s, box-shadow .22s, border-color .22s;
+  box-shadow: var(--glass-s);
+}
+.strip-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 42px rgba(0,0,0,.32);
+}
+
+.strip-card-glow {
+  position: absolute;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  right: -28px;
+  top: -28px;
+  opacity: .13;
+  filter: blur(22px);
+  pointer-events: none;
+}
+
+.strip-card-label {
+  font-size: .68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  color: var(--text-m);
+}
+
+.strip-card-value {
+  font-family: 'Lora', serif;
+  font-size: 1.6rem;
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.strip-card-sub {
+  font-size: .72rem;
+  color: var(--text-m);
+  margin-top: 2px;
+}
+
+/* Income card */
+.strip-income                 { border-color: rgba(74, 222, 128, .14); }
+.strip-income:hover           { border-color: rgba(74, 222, 128, .32); }
+.strip-income .strip-card-value { color: var(--inc); }
+.strip-income .strip-card-glow  { background: var(--inc); }
+
+/* Expense card */
+.strip-expense                 { border-color: rgba(248, 113, 113, .14); }
+.strip-expense:hover           { border-color: rgba(248, 113, 113, .32); }
+.strip-expense .strip-card-value { color: var(--exp); }
+.strip-expense .strip-card-glow  { background: var(--exp); }
+
+/* Balance card */
+.strip-balance                 { border-color: rgba(96, 165, 250, .14); }
+.strip-balance:hover           { border-color: rgba(96, 165, 250, .32); }
+.strip-balance .strip-card-value { color: var(--bal); }
+.strip-balance .strip-card-glow  { background: var(--bal); }
+
+/* Negative balance */
+.strip-balance.bal-neg                 { border-color: rgba(248, 113, 113, .25) !important; }
+.strip-balance.bal-neg .strip-card-value { color: var(--exp) !important; }
+.strip-balance.bal-neg .strip-card-glow  { background: var(--exp) !important; }
+
+
+/* ══ 4. TRANSACTION ROWS — INCOME vs EXPENSE TINT ══════ */
+
+.tx-row.tx-income  { border-left: 3px solid rgba(74, 222, 128, .5); }
+.tx-row.tx-expense { border-left: 3px solid rgba(248, 113, 113, .4); }
+
+
+/* ══ 5. RESPONSIVE ══════════════════════════════════════ */
+
+@media (max-width: 760px) {
+  .summary-strip {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+}
+
+@media (max-width: 480px) {
+  .strip-card-value { font-size: 1.3rem; }
+}

@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wealthwatch– Expense in budget</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Lora:ital,wght@0,600;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="additions.css" />  
+  
+</head>
+<body>
+
+<div class="bg-scene" aria-hidden="true">
+  <canvas id="particleCanvas"></canvas>
+  <div class="orb o1"></div><div class="orb o2"></div>
+  <div class="orb o3"></div><div class="orb o4"></div>
+  <div class="glow-line gl1"></div><div class="glow-line gl2"></div>
+</div>
+<div id="toast" class="toast" role="alert" aria-live="polite"></div>
+
+<!-- ══════════════════════════════════════
+     LANDING PAGE
+══════════════════════════════════════ -->
+<div id="landingPage" class="landing-page">
+
+  <!-- NAVBAR -->
+  <nav class="lp-nav">
+    <div class="lp-nav-inner">
+      <a class="lp-brand" href="#" onclick="return false">
+        <svg width="34" height="34" viewBox="0 0 36 36">
+          <defs><linearGradient id="ng1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#00D4AA"/><stop offset="100%" stop-color="#F4B942"/></linearGradient></defs>
+          <rect width="36" height="36" rx="10" fill="url(#ng1)"/>
+          <path d="M9 24 L15 18 L19 22 L27 14" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <circle cx="27" cy="14" r="2.5" fill="white"/>
+        </svg>
+        <span class="lp-brand-name">WealthWatch</span>
+      </a>
+      <div class="lp-nav-links"></div>
+      <div class="lp-nav-right">
+        <button class="lp-signin-btn" id="navLoginBtn">Sign In</button>
+        <button class="lp-hamburger" id="lpHamburger" aria-label="Menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="lp-mobile-menu hidden" id="lpMobileMenu">
+     <button class="lp-signin-btn" style="justify-content:center" id="mobileLoginBtn">Sign In</button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="lp-hero">
+    <div class="lp-hero-left lp-anim lp-d0">
+      <div class="lp-hero-badge">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+        Smart Financial Tracking
+      </div>
+      <h1 class="lp-hero-title">The <span class="lp-gradient-text">Ultimate</span><br/>Spend Solution</h1>
+      <p class="lp-hero-desc">Now log your expenses with all the amount of information in an easy and the quick way possible.</p>
+      <div class="lp-hero-actions">
+        <button class="lp-signup-btn" id="heroSignupBtn">
+          Sign Up Now
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+      <div class="lp-hero-stats">
+        <div class="lp-hs"><span class="lp-hs-val">100%</span><span class="lp-hs-lbl">Private</span></div>
+        <div class="lp-hs-div"></div>
+        <div class="lp-hs"><span class="lp-hs-val">Free</span><span class="lp-hs-lbl">Forever</span></div>
+        <div class="lp-hs-div"></div>
+        <div class="lp-hs"><span class="lp-hs-val">0 Ads</span><span class="lp-hs-lbl">No Tracking</span></div>
+      </div>
+    </div>
+
+    <div class="lp-hero-right lp-anim lp-d1" aria-hidden="true">
+      <div class="lp-illo-glow"></div>
+      <div class="lp-bill lp-bill1"><svg viewBox="0 0 90 45" fill="none"><rect width="90" height="45" rx="7" fill="#2D7A4F"/><rect x="4" y="4" width="82" height="37" rx="5" stroke="rgba(255,255,255,.12)" stroke-width="1" fill="none"/><circle cx="45" cy="22" r="11" stroke="rgba(255,255,255,.25)" stroke-width="1.5" fill="none"/><text x="45" y="27" text-anchor="middle" font-size="12" fill="rgba(255,255,255,.85)" font-weight="700" font-family="sans-serif">$</text><rect x="9" y="17" width="16" height="9" rx="2.5" fill="rgba(255,255,255,.08)"/><rect x="65" y="17" width="16" height="9" rx="2.5" fill="rgba(255,255,255,.08)"/></svg></div>
+      <div class="lp-bill lp-bill2"><svg viewBox="0 0 90 45" fill="none"><rect width="90" height="45" rx="7" fill="#3A9B65"/><rect x="4" y="4" width="82" height="37" rx="5" stroke="rgba(255,255,255,.12)" stroke-width="1" fill="none"/><circle cx="45" cy="22" r="11" stroke="rgba(255,255,255,.25)" stroke-width="1.5" fill="none"/><text x="45" y="27" text-anchor="middle" font-size="12" fill="rgba(255,255,255,.85)" font-weight="700" font-family="sans-serif">$</text></svg></div>
+      <div class="lp-bill lp-bill3"><svg viewBox="0 0 70 35" fill="none"><rect width="70" height="35" rx="6" fill="#4DB87A"/><rect x="3" y="3" width="64" height="29" rx="4" stroke="rgba(255,255,255,.12)" stroke-width="1" fill="none"/><circle cx="35" cy="17" r="8" stroke="rgba(255,255,255,.25)" stroke-width="1.2" fill="none"/><text x="35" y="21" text-anchor="middle" font-size="9" fill="rgba(255,255,255,.85)" font-weight="700" font-family="sans-serif">$</text></svg></div>
+      <div class="lp-bill lp-bill4"><svg viewBox="0 0 80 40" fill="none"><rect width="80" height="40" rx="6" fill="#236B44"/><rect x="3" y="3" width="74" height="34" rx="5" stroke="rgba(255,255,255,.12)" stroke-width="1" fill="none"/><circle cx="40" cy="20" r="10" stroke="rgba(255,255,255,.25)" stroke-width="1.5" fill="none"/><text x="40" y="25" text-anchor="middle" font-size="11" fill="rgba(255,255,255,.85)" font-weight="700" font-family="sans-serif">$</text></svg></div>
+      <div class="lp-wallet-wrap">
+        <svg viewBox="0 0 240 185" fill="none">
+          <rect x="10" y="38" width="220" height="135" rx="22" fill="#162035" stroke="rgba(255,255,255,.1)" stroke-width="1.5"/>
+          <path d="M10 60 Q10 38 32 38 L208 38 Q230 38 230 60 L230 86 Q230 108 208 108 L32 108 Q10 108 10 86 Z" fill="#1E2E4A"/>
+          <rect x="162" y="76" width="62" height="48" rx="14" fill="#162035" stroke="rgba(255,255,255,.12)" stroke-width="1.5"/>
+          <circle cx="193" cy="100" r="14" fill="#00D4AA" opacity=".92"/>
+          <circle cx="193" cy="100" r="9" fill="rgba(0,0,0,.22)"/>
+          <rect x="30" y="122" width="96" height="9" rx="4.5" fill="rgba(255,255,255,.07)"/>
+          <rect x="30" y="138" width="68" height="9" rx="4.5" fill="rgba(255,255,255,.05)"/>
+          <circle cx="208" cy="157" r="20" fill="#F4B942" opacity=".95"/>
+          <circle cx="208" cy="157" r="14" fill="#E0A020"/>
+          <text x="208" y="162" text-anchor="middle" font-size="14" fill="#7A4800" font-weight="800" font-family="sans-serif">$</text>
+          <ellipse cx="82" cy="60" rx="42" ry="7" fill="rgba(255,255,255,.04)"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="lp-features-section" id="lp-features">
+    <div class="lp-section-hdr lp-anim lp-d2">
+      <span class="lp-section-pill">✦ Features</span>
+      <h2 class="lp-section-title">Everything you need to master money</h2>
+      <p class="lp-section-sub">Four powerful tools. One beautiful dashboard.</p>
+    </div>
+    <div class="lp-feat-grid lp-anim lp-d3">
+      <div class="lp-feat-card glass"><div class="lp-feat-ico lp-ico-teal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div><h3>Smart Budget Alerts</h3><p>Set a monthly spending limit and receive instant warnings before you overspend. Stay in control automatically.</p></div>
+      <div class="lp-feat-card glass"><div class="lp-feat-ico lp-ico-gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></div><h3>Analyzer Charts</h3><p>Interactive doughnut and bar charts break down your spending by category and month so trends are instantly clear.</p></div>
+      <div class="lp-feat-card glass"><div class="lp-feat-ico lp-ico-blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div><h3>Private &amp; Secure</h3><p>All your financial data stays 100% local on your device. Nothing is ever sent to any server — zero cloud exposure.</p></div>
+      <div class="lp-feat-card glass"><div class="lp-feat-ico lp-ico-purple"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></div><h3>Easy Export</h3><p>Download your complete transaction history as a clean, structured CSV file with a single click — anytime.</p></div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="lp-contact-section" id="lp-contact">
+    <div class="lp-contact-inner lp-anim lp-d2">
+      <span class="lp-section-pill">✦ Get in Touch</span>
+      <h2 class="lp-section-title" style="margin-top:10px;margin-bottom:28px">We're here to help</h2>
+      <div class="lp-contact-grid">
+        <a href="mailto:support@smarttrack.app" class="lp-contact-card glass"><div class="lp-contact-ico lp-ico-teal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div><div><div class="lp-contact-label">Email Support</div><div class="lp-contact-val">support@smarttrack.app</div></div></a>
+        <a href="tel:+917013245150" class="lp-contact-card glass"><div class="lp-contact-ico lp-ico-gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.62 3.36 2 2 0 0 1 3.62 1l3-.01a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div><div><div class="lp-contact-label">Phone / WhatsApp</div><div class="lp-contact-val">+91 7013245150</div></div></a>
+        <div class="lp-contact-card glass no-hover"><div class="lp-contact-ico lp-ico-blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div><div class="lp-contact-label">Office</div><div class="lp-contact-val">chilakapalem, muttavalasa, bobbili</div></div></div>
+        <div class="lp-contact-card glass no-hover"><div class="lp-contact-ico lp-ico-purple"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div><div><div class="lp-contact-label">Support Hours</div><div class="lp-contact-val">Mon–Sun, 9 AM – 24/7 IST</div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="lp-footer">
+    <div class="lp-footer-inner">
+      <div class="lp-footer-brand">
+        <svg width="26" height="26" viewBox="0 0 36 36"><defs><linearGradient id="ff1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#00D4AA"/><stop offset="100%" stop-color="#F4B942"/></linearGradient></defs><rect width="36" height="36" rx="10" fill="url(#ff1)"/><path d="M9 24 L15 18 L19 22 L27 14" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="27" cy="14" r="2.5" fill="white"/></svg>
+      </div>
+      <p class="lp-footer-brand">© 2026 WealthyWatch · Built with ♥ in chilakapalem, India · All data stays on your device</p>
+      <div class="lp-footer-bradges">
+        <span class="lp-badge">🔒 100% Local</span>
+        <span class="lp-badge">🚫 No Ads</span>
+        <span class="lp-badge">✨ Free Forever</span>
+      </div>
+    </div>
+  </footer>
+</div>
+
+
+<!-- ══════════════════════════════════════
+     LOGIN MODAL
+══════════════════════════════════════ -->
+<div id="loginModal" class="login-modal-overlay hidden">
+  <div class="login-modal-backdrop" id="loginModalBg"></div>
+  <div class="login-modal-card glass" id="loginCard">
+    <button class="login-modal-close" id="loginModalClose" aria-label="Close">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+    <div class="login-brand">
+      <div class="brand-mark">
+        <svg width="38" height="38" viewBox="0 0 36 36"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#00D4AA"/><stop offset="100%" stop-color="#F4B942"/></linearGradient></defs><rect width="36" height="36" rx="10" fill="url(#g1)"/><path d="M9 24 L15 18 L19 22 L27 14" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="27" cy="14" r="2.5" fill="white"/></svg>
+      </div>
+      <div><div class="brand-name">WealthyWatch</div><div class="brand-sub">Expense Intelligence</div></div>
+    </div>
+    <h2 class="login-heading">Welcome back</h2>
+    <p class="login-desc">Sign in to your financial dashboard</p>
+    <div id="loginSuccessMsg" class="msg-success hidden" role="status">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+      Login Successful! Loading dashboard…
+    </div>
+    <!-- WRONG PASSWORD MESSAGE (shown by JS) -->
+    <div id="wrongPassMsg" class="msg-wrong-pass hidden" role="alert">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      <span>Incorrect password. Please try again.</span>
+    </div>
+    <div id="loginErrMsg" class="msg-error hidden" role="alert"></div>
+    <div class="field">
+      <label for="lName">Full Name</label>
+      <div class="input-wrap">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        <input type="text" id="lName" placeholder="Your full name" autocomplete="name" maxlength="60" />
+      </div>
+    </div>
+    <div class="field">
+      <label for="lEmail">Email Address</label>
+      <div class="input-wrap">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        <input type="email" id="lEmail" placeholder="you@example.com" autocomplete="email" />
+      </div>
+    </div>
+    <div class="field">
+      <label for="lPass">Password</label>
+      <div class="input-wrap">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        <input type="password" id="lPass" placeholder="••••••••" autocomplete="current-password" />
+        <button type="button" id="togglePw" class="eye-btn" aria-label="Toggle password visibility">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+        </button>
+      </div>
+    </div>
+    <button id="loginBtn" class="btn-primary btn-full">
+      Sign In
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </button>
+    <p class="login-hint">New user: any password sets yours. Returning: must match.</p>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════
+     POST-LOGIN WELCOME PAGE
+══════════════════════════════════════ -->
+<div id="welcomePage" class="welcome-page hidden">
+  <a href="#" id="skipWelcome" class="skip-link">Skip to dashboard →</a>
+  <div class="welcome-inner">
+    <div class="wl-hero wl-anim wl-d0">
+      <div class="wl-hero-badge">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+        Your finances, beautifully tracked
+      </div>
+      <div class="wl-brand-row">
+        <svg width="44" height="44" viewBox="0 0 36 36"><defs><linearGradient id="wg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#00D4AA"/><stop offset="100%" stop-color="#F4B942"/></linearGradient></defs><rect width="36" height="36" rx="10" fill="url(#wg1)"/><path d="M9 24 L15 18 L19 22 L27 14" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="27" cy="14" r="2.5" fill="white"/></svg>
+        <span class="wl-brand-name">WealthyWatch</span>
+      </div>
+      <h1 class="wl-heading" id="wlGreeting">Welcome, <span id="wlUserName" class="wl-name-highlight">there</span>!</h1>
+      <p class="wl-tagline" id="wlTagline">Your personal finance journey starts here.<br/>Let's see where you stand today.</p>
+    </div>
+
+    <div class="wl-day-section wl-anim wl-d05">
+      <div class="wl-section-label-inner">
+        <span class="wl-section-pill">✦ Daily Snapshot</span>
+        <h2 class="wl-section-title">Today vs Yesterday</h2>
+      </div>
+      <div class="wl-day-grid">
+        <div class="wl-day-card glass" id="wlYesterdayCard">
+          <div class="wl-day-header">
+            <div class="wl-day-icon wl-day-icon-gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+            <div><div class="wl-day-label">Yesterday</div><div class="wl-day-date" id="wlYestDate">—</div></div>
+          </div>
+          <div class="wl-day-stats" id="wlYestStats">
+            <div class="wl-day-stat"><span class="wl-day-stat-lbl">Income</span><span class="wl-day-stat-val inc" id="wlYestInc">$0.00</span></div>
+            <div class="wl-day-stat"><span class="wl-day-stat-lbl">Expenses</span><span class="wl-day-stat-val exp" id="wlYestExp">$0.00</span></div>
+          </div>
+          <div class="wl-day-empty hidden" id="wlYestEmpty">No transactions yesterday</div>
+        </div>
+        <div class="wl-compare-arrow">
+          <div class="wl-arrow-circle" id="wlArrowCircle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+          <div class="wl-diff-msg" id="wlDiffMsg">—</div>
+        </div>
+        <div class="wl-day-card glass" id="wlTodayCard">
+          <div class="wl-day-header">
+            <div class="wl-day-icon wl-day-icon-teal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg></div>
+            <div><div class="wl-day-label">Today</div><div class="wl-day-date" id="wlTodayDate">—</div></div>
+          </div>
+          <div class="wl-day-stats" id="wlTodayStats">
+            <div class="wl-day-stat"><span class="wl-day-stat-lbl">Income</span><span class="wl-day-stat-val inc" id="wlTodayInc">$0.00</span></div>
+            <div class="wl-day-stat"><span class="wl-day-stat-lbl">Expenses</span><span class="wl-day-stat-val exp" id="wlTodayExp">$0.00</span></div>
+          </div>
+          <div class="wl-day-empty hidden" id="wlTodayEmpty">No transactions today</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="wl-stats-row wl-anim wl-d1">
+      <div class="wl-stat-card wl-stat-balance glass">
+        <div class="wl-stat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg></div>
+        <span class="wl-stat-lbl">Total Balance</span>
+        <span class="wl-stat-val" id="wlBalance">$0.00</span>
+        <span class="wl-stat-sub">Net worth snapshot</span>
+      </div>
+      <div class="wl-stat-card wl-stat-spend glass">
+        <div class="wl-stat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 18 13.5 8.5 8.5 13.5 1 6"/><polyline points="17 18 23 18 23 12"/></svg></div>
+        <span class="wl-stat-lbl">Total Expenses</span>
+        <span class="wl-stat-val" id="wlExpenses">$0.00</span>
+        <span class="wl-stat-sub">All time spending</span>
+      </div>
+      <div class="wl-stat-card wl-stat-savings glass">
+        <div class="wl-stat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div>
+        <span class="wl-stat-lbl">This Month Savings</span>
+        <span class="wl-stat-val" id="wlSavingsRate">$0.00</span>
+        <span class="wl-stat-sub" id="wlSavingsRatePct">0% of income saved</span>
+      </div>
+    </div>
+
+    <div class="wl-cta wl-anim wl-d3">
+      <button id="goToDashboard" class="btn-primary wl-cta-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        Go to Dashboard
+      </button>
+      <p class="wl-cta-hint">Or <a href="#" id="skipWelcome2" class="wl-skip-link">skip to financial overview →</a></p>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════
+     DASHBOARD
+══════════════════════════════════════ -->
+<div id="dashboard" class="dashboard hidden">
+  <div id="sbOverlay" class="sb-overlay"></div>
+  <aside id="sidebar" class="sidebar">
+    <div class="sb-top">
+      <div class="sb-brand">
+        <svg width="28" height="28" viewBox="0 0 36 36"><rect width="36" height="36" rx="10" fill="url(#g1b)"/><path d="M9 24 L15 18 L19 22 L27 14" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="27" cy="14" r="2.5" fill="white"/><defs><linearGradient id="g1b" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#00D4AA"/><stop offset="100%" stop-color="#F4B942"/></linearGradient></defs></svg>
+        <span>WealthyWatch</span>
+      </div>
+      <button id="sbClose" class="sb-close" aria-label="Close sidebar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    </div>
+    <nav class="sb-nav">
+      <a class="nav-item active" data-sec="home" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span>Home</span></a>
+      <a class="nav-item" data-sec="addExpense" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg><span>Add Transaction</span></a>
+      <a class="nav-item" data-sec="analytics" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg><span>Analytics</span></a>
+      <a class="nav-item" data-sec="reports" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg><span>Reports</span></a>
+      <a class="nav-item" data-sec="settings" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span>Settings</span></a>
+    </nav>
+    <div class="sb-foot">
+      <div class="sb-user">
+        <div class="u-avatar" id="sbAvatar">U</div>
+        <div class="u-info"><span id="sbName" class="u-name">User</span><span id="sbEmail" class="u-email">user@mail.com</span></div>
+      </div>
+      <a class="nav-item nav-logout" id="logoutBtn" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg><span>Logout</span></a>
+    </div>
+  </aside>
+
+  <div class="main-wrap">
+    <header class="topnav">
+      <button id="menuBtn" class="menu-btn" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+      <div class="tn-title" id="pageTitle">Dashboard</div>
+      <div class="tn-right">
+        <div id="budgetBadge" class="budget-badge hidden"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>Over Budget</div>
+        <div class="u-avatar sm" id="tnAvatar">U</div>
+      </div>
+    </header>
+    <main class="content">
+
+      <!-- HOME -->
+      <section id="sec-home" class="sec active">
+        <div class="sec-hero glass"><div><h2 class="sec-title">Financial Overview</h2><p class="sec-sub">Your money, your clarity</p></div><div class="hero-illo" aria-hidden="true"><svg width="130" height="72" viewBox="0 0 130 72" fill="none"><rect x="5" y="12" width="48" height="52" rx="6" fill="rgba(0,212,170,.08)" stroke="rgba(0,212,170,.3)" stroke-width="1.5"/><rect x="12" y="20" width="34" height="4" rx="2" fill="rgba(0,212,170,.45)"/><rect x="12" y="28" width="24" height="3" rx="1.5" fill="rgba(255,255,255,.15)"/><rect x="12" y="34" width="28" height="3" rx="1.5" fill="rgba(255,255,255,.1)"/><rect x="12" y="40" width="18" height="3" rx="1.5" fill="rgba(255,255,255,.08)"/><circle cx="90" cy="36" r="26" fill="rgba(244,185,66,.06)" stroke="rgba(244,185,66,.25)" stroke-width="1.5"/><path d="M77 36 L86 26 L92 32 L104 22" stroke="rgba(244,185,66,.75)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="104" cy="22" r="3" fill="#F4B942"/><line x1="64" y1="60" x2="116" y2="60" stroke="rgba(255,255,255,.07)" stroke-width="1"/></svg></div></div>
+
+        <!-- ★ NEW: SUMMARY STRIP -->
+        <div class="summary-strip" id="summaryStrip">
+          <div class="strip-card strip-income">
+            <div class="strip-card-glow"></div>
+            <span class="strip-card-label">💰 Total Income</span>
+            <span class="strip-card-value" id="stripIncomeVal">$0.00</span>
+            <span class="strip-card-sub">All earnings recorded</span>
+          </div>
+          <div class="strip-card strip-expense">
+            <div class="strip-card-glow"></div>
+            <span class="strip-card-label">💸 Total Expenses</span>
+            <span class="strip-card-value" id="stripExpenseVal">$0.00</span>
+            <span class="strip-card-sub">All spending recorded</span>
+          </div>
+          <div class="strip-card strip-balance" id="stripBalanceCard">
+            <div class="strip-card-glow"></div>
+            <span class="strip-card-label">🏦 Remaining Balance</span>
+            <span class="strip-card-value" id="stripBalanceVal">$0.00</span>
+            <span class="strip-card-sub" id="stripBalanceSub">Income minus expenses</span>
+          </div>
+        </div>
+
+        <div id="homeBudgetAlert" class="alert-danger hidden"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg><div><strong>Budget Exceeded!</strong><span id="budgetAlertText">Expenses have surpassed your monthly budget.</span></div></div>
+        <div class="cards-grid">
+          <div class="sum-card income-card"><div class="card-shine"></div><div class="card-ico income-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg></div><span class="card-lbl">Total Income</span><span class="card-val" id="cardIncome">$0.00</span><span class="card-tag">💰 Earnings</span></div>
+          <div class="sum-card expense-card"><div class="card-shine"></div><div class="card-ico expense-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 18 13.5 8.5 8.5 13.5 1 6"/><polyline points="17 18 23 18 23 12"/></svg></div><span class="card-lbl">Total Expenses</span><span class="card-val" id="cardExpenses">$0.00</span><span class="card-tag">💸 Spending</span></div>
+          <div class="sum-card balance-card" id="balanceCard"><div class="card-shine"></div><div class="card-ico balance-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg></div><span class="card-lbl">Total Balance</span><span class="card-val" id="cardBalance">$0.00</span><span class="card-tag">🏦 Net</span></div>
+          <div class="sum-card savings-card"><div class="card-shine"></div><div class="card-ico savings-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div><span class="card-lbl">Savings</span><span class="card-val" id="cardSavings">$0.00</span><span class="card-tag">📊 Saved</span></div>
+        </div>
+        <div class="glass budget-progress-card"><div class="bp-head"><span>Monthly Budget</span><span id="bpLabel">$0 / $0</span></div><div class="bp-track"><div class="bp-fill" id="bpFill"></div></div><div class="bp-foot"><span id="bpPct">0% used</span><span id="bpLeft">$0 remaining</span></div></div>
+        <div class="glass"><div class="card-head"><h3>Recent Transactions</h3><button class="ghost-btn" data-sec="reports">View All →</button></div><div id="recentList" class="tx-list"><div class="empty-state"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><p>No transactions yet</p></div></div></div>
+      </section>
+
+      <!-- ADD TRANSACTION (Income / Expense separated) -->
+      <section id="sec-addExpense" class="sec">
+        <div class="sec-hero glass"><div><h2 class="sec-title">Add Transaction</h2><p class="sec-sub">Record income or expense</p></div><div class="hero-illo" aria-hidden="true"><svg width="80" height="72" viewBox="0 0 80 72" fill="none"><circle cx="40" cy="36" r="28" fill="rgba(0,212,170,.06)" stroke="rgba(0,212,170,.25)" stroke-width="1.5"/><line x1="40" y1="20" x2="40" y2="52" stroke="rgba(0,212,170,.6)" stroke-width="2.5" stroke-linecap="round"/><line x1="24" y1="36" x2="56" y2="36" stroke="rgba(0,212,170,.6)" stroke-width="2.5" stroke-linecap="round"/></svg></div></div>
+        <div class="glass form-glass">
+          <div id="formSuccessMsg" class="msg-success hidden"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Transaction saved!</div>
+
+          <!-- ★ TYPE SELECTOR (top, full width) -->
+          <div class="type-row" style="margin-bottom:20px">
+            <label class="type-opt" style="flex:1">
+              <input type="radio" name="txType" value="Expense" id="radioExpense" checked />
+              <span class="type-pill exp-pill">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="23 18 13.5 8.5 8.5 13.5 1 6"/></svg>
+                Expense
+              </span>
+            </label>
+            <label class="type-opt" style="flex:1">
+              <input type="radio" name="txType" value="Income" id="radioIncome" />
+              <span class="type-pill inc-pill">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/></svg>
+                Income
+              </span>
+            </label>
+          </div>
+
+          <!-- ★ INCOME QUICK INFO BANNER -->
+          <div id="incomeInfoBanner" class="income-info-banner hidden">
+            <div class="iib-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/>
+                <polyline points="17 6 23 6 23 12"/>
+              </svg>
+            </div>
+            <div class="iib-text">
+              <strong>Adding Income</strong>
+              <span>No category needed — just enter amount, title &amp; date.</span>
+            </div>
+          </div>
+
+          <form id="txForm" novalidate>
+            <input type="hidden" id="editId" />
+            <div class="form-grid">
+              <div class="field"><label for="txTitle">Title *</label><input type="text" id="txTitle" placeholder="e.g. Grocery run / Salary" maxlength="60" /></div>
+              <div class="field"><label for="txAmount">Amount ($) *</label><input type="number" id="txAmount" placeholder="0.00" min="0.01" step="0.01" /></div>
+
+              <!-- ★ EXPENSE: category field -->
+              <div class="field" id="fieldCategory">
+                <label for="txCat">Category *</label>
+                <select id="txCat">
+                  <option value="">Select category…</option>
+                  <option value="Food">🍔 Food</option>
+                  <option value="Travel">✈️ Travel</option>
+                  <option value="Shopping">🛍️ Shopping</option>
+                  <option value="Bills">💡 Bills</option>
+                  <option value="Health">🏥 Health</option>
+                  <option value="rent">🏠 Rent</option>
+                  <option value="emi">💳 EMI</option>
+                  <option value="groceries">🛒 Groceries</option>
+                  <option value="lifestyle">✨ Lifestyle</option>
+                  <option value="Other">📦 Other</option>
+                </select>
+              </div>
+
+              <!-- ★ INCOME: source field (replaces category) -->
+              <div class="field hidden" id="fieldSource">
+                <label for="txSource">Income Source <span style="color:var(--text-m);font-weight:400">(optional)</span></label>
+                <input type="text" id="txSource" placeholder="e.g. Salary, Freelance, Business…" maxlength="60" />
+              </div>
+
+              <div class="field"><label for="txDate">Date *</label><input type="date" id="txDate" /></div>
+              <div class="field"><label for="txNote">Note (optional)</label><input type="text" id="txNote" placeholder="Optional note…" maxlength="100" /></div>
+            </div>
+            <div class="form-actions">
+              <button type="button" id="resetFormBtn" class="btn-ghost">Reset</button>
+              <button type="submit" id="submitBtn" class="btn-primary">
+                <span id="submitBtnLabel">Save Transaction</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              </button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- ANALYTICS -->
+      <section id="sec-analytics" class="sec">
+        <div class="sec-hero glass"><div><h2 class="sec-title">Analytics</h2><p class="sec-sub">Visualise your financial story</p></div><div class="hero-illo"><svg width="110" height="72" viewBox="0 0 110 72" fill="none"><rect x="8" y="46" width="12" height="18" rx="3" fill="rgba(0,212,170,.35)" stroke="rgba(0,212,170,.6)" stroke-width="1"/><rect x="26" y="32" width="12" height="32" rx="3" fill="rgba(244,185,66,.35)" stroke="rgba(244,185,66,.6)" stroke-width="1"/><rect x="44" y="22" width="12" height="42" rx="3" fill="rgba(96,165,250,.35)" stroke="rgba(96,165,250,.6)" stroke-width="1"/><rect x="62" y="36" width="12" height="28" rx="3" fill="rgba(248,113,113,.35)" stroke="rgba(248,113,113,.6)" stroke-width="1"/><rect x="80" y="28" width="12" height="36" rx="3" fill="rgba(192,132,252,.35)" stroke="rgba(192,132,252,.6)" stroke-width="1"/><line x1="4" y1="66" x2="100" y2="66" stroke="rgba(255,255,255,.12)" stroke-width="1"/></svg></div></div>
+        <div class="charts-grid"><div class="glass chart-card"><div class="card-head"><h3>Expenses by Category</h3><span class="chart-tag">Doughnut</span></div><div class="chart-wrap"><canvas id="pieChart"></canvas></div><div id="pieLegend" class="legend"></div></div><div class="glass chart-card"><div class="card-head"><h3>Monthly Overview</h3><span class="chart-tag">Bar chart</span></div><div class="chart-wrap"><canvas id="barChart"></canvas></div></div></div>
+        <div class="glass"><div class="card-head"><h3>Quick Stats</h3></div><div class="qstats"><div class="qstat"><span class="qs-val" id="qTotal">0</span><span class="qs-lbl">Transactions</span></div><div class="qstat"><span class="qs-val" id="qAvg">$0</span><span class="qs-lbl">Avg. Amount</span></div><div class="qstat"><span class="qs-val" id="qMax">$0</span><span class="qs-lbl">Biggest Expense</span></div><div class="qstat"><span class="qs-val" id="qRate">0%</span><span class="qs-lbl">Savings Rate</span></div></div></div>
+      </section>
+
+      <!-- REPORTS -->
+      <section id="sec-reports" class="sec">
+        <div class="sec-hero glass"><div><h2 class="sec-title">Reports</h2><p class="sec-sub">Full transaction history</p></div></div>
+        <div class="glass reports-controls-card"><div class="search-wrap"><svg class="search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><input type="text" id="searchInput" placeholder="Search transactions…" autocomplete="off" /><div id="searchDropdown" class="search-dropdown hidden"></div></div><select id="filterCat"><option value="">All Categories</option><option value="Food">Food</option><option value="Travel">Travel</option><option value="Shopping">Shopping</option><option value="Bills">Bills</option><option value="Health">Health</option><option value="Salary">Salary</option><option value="Other">Other</option></select><select id="filterType"><option value="">All Types</option><option value="Income">Income</option><option value="Expense">Expense</option></select><div class="date-filter-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg><input type="date" id="filterDate" title="Filter by date" /></div><button id="clearFilters" class="btn-ghost btn-sm">Clear</button></div>
+        <div class="glass"><div class="reports-meta"><span id="reportCount">0 transactions</span><div class="report-totals"><span class="inc-text">Income: <strong id="filtIncome">$0</strong></span><span class="exp-text">Expenses: <strong id="filtExp">$0</strong></span></div></div><div class="tbl-wrap"><table class="data-tbl" id="reportsTbl"><thead><tr><th>Title</th><th>Category</th><th>Date</th><th>Type</th><th>Amount</th><th>Actions</th></tr></thead><tbody id="reportsTbody"><tr><td colspan="6" class="empty-cell">No transactions found.</td></tr></tbody></table></div></div>
+      </section>
+
+      <!-- SETTINGS -->
+      <section id="sec-settings" class="sec">
+        <div class="sec-hero glass"><div><h2 class="sec-title">Settings</h2><p class="sec-sub">Customise your experience</p></div></div>
+        <div class="settings-grid">
+          <div class="glass set-card"><div class="set-ico budget-ico-bg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg></div><h3>Monthly Budget</h3><p class="set-desc">Set a spending limit to stay on track.</p><div class="field" style="margin-top:1rem"><label for="budgetInput">Amount ($)</label><input type="number" id="budgetInput" placeholder="e.g. 2000" min="0" step="10" /></div><button id="saveBudgetBtn" class="btn-primary" style="margin-top:.75rem">Save Budget</button><div id="budgetSaved" class="msg-success hidden" style="margin-top:.75rem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Budget saved!</div></div>
+          <div class="glass set-card"><div class="set-ico theme-ico-bg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg></div><h3>Appearance</h3><p class="set-desc">Toggle between dark and light themes.</p><div class="toggle-row" style="margin-top:1rem"><span>Dark Mode</span><label class="toggle"><input type="checkbox" id="darkToggle" checked /><span class="toggle-track"></span></label></div></div>
+          <div class="glass set-card"><div class="set-ico export-ico-bg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></div><h3>Export Data</h3><p class="set-desc">Download all transactions as a CSV file.</p><button id="exportBtn" class="btn-primary" style="margin-top:1rem">Export CSV</button></div>
+          <div class="glass set-card danger-card"><div class="set-ico danger-ico-bg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg></div><h3>Danger Zone</h3><p class="set-desc">Permanently delete all transactions.</p><button id="clearDataBtn" class="btn-danger" style="margin-top:1rem">Delete All Data</button></div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<!-- EDIT MODAL -->
+<div id="editModal" class="modal-bg hidden" role="dialog" aria-modal="true" aria-labelledby="editModalTitle">
+  <div class="modal-box glass">
+    <div class="modal-head"><h3 id="editModalTitle">Edit Transaction</h3><button id="closeEdit" class="modal-x" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+    <form id="editForm" novalidate><input type="hidden" id="mEditId" />
+      <div class="form-grid">
+        <div class="field"><label>Title *</label><input type="text" id="mTitle" maxlength="60" /></div>
+        <div class="field"><label>Amount ($) *</label><input type="number" id="mAmount" min="0.01" step="0.01" /></div>
+        <div class="field"><label>Type *</label><select id="mType"><option value="Expense">Expense</option><option value="Income">Income</option></select></div>
+        <div class="field"><label>Category</label><select id="mCat"><option value="Food">Food</option><option value="Travel">Travel</option><option value="Shopping">Shopping</option><option value="Bills">Bills</option><option value="Health">Health</option><option value="Salary">Salary</option><option value="Other">Other</option></select></div>
+        <div class="field"><label>Date *</label><input type="date" id="mDate" /></div>
+        <div class="field"><label>Note</label><input type="text" id="mNote" maxlength="100" /></div>
+      </div>
+      <div class="form-actions"><button type="button" id="cancelEdit" class="btn-ghost">Cancel</button><button type="submit" class="btn-primary">Update<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></button></div>
+    </form>
+  </div>
+</div>
+
+<!-- DELETE MODAL -->
+<div id="delModal" class="modal-bg hidden" role="dialog" aria-modal="true">
+  <div class="modal-box glass" style="max-width:380px">
+    <div class="modal-head"><h3>Confirm Delete</h3><button id="closeDelModal" class="modal-x" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+    <p style="color:var(--text-s);margin:.5rem 0 1.5rem">This transaction will be permanently deleted. Continue?</p>
+    <div class="form-actions"><button id="cancelDel" class="btn-ghost">Cancel</button><button id="confirmDel" class="btn-danger">Delete</button></div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+<script src="app.js"></script>
+<script src="additions.js"></script>
+<script src="scripts/chart.min.js"></script>
+
+</body>
+</html>
